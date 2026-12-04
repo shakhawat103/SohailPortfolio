@@ -1065,10 +1065,25 @@ body {
   color: #ffffff;
 }
 
-/* Tablet & Mobile Responsive */
+/* Ensure grid children never force horizontal overflow */
+.project-card > * {
+  min-width: 0;
+}
+
+/* Tablet & Standard Mobile (<= 920px) */
 @media (max-width: 920px) {
+  .projects {
+    padding: 60px 16px;
+  }
+
+  .projects-showcase {
+    gap: 28px;
+    margin-top: 32px;
+  }
+
   .project-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 14px;
   }
 
   .project-media {
@@ -1077,12 +1092,90 @@ body {
   }
 
   .image-wrapper {
-    min-height: 220px;
+    min-height: auto;
     padding: 12px;
   }
 
+  .image-wrapper img {
+    max-height: 280px;
+  }
+
   .project-content {
-    padding: 24px;
+    padding: 22px 20px;
+  }
+}
+
+/* Small Mobile Phones (<= 480px, down to 320px) */
+@media (max-width: 480px) {
+  .projects {
+    padding: 48px 12px;
+  }
+
+  .projects-showcase {
+    gap: 22px;
+  }
+
+  .browser-bar {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+
+  .browser-bar .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .browser-title {
+    font-size: 10px;
+    max-width: 190px; /* Prevents long URLs from stretching the card */
+  }
+
+  .image-wrapper {
+    padding: 8px;
+  }
+
+  .image-wrapper img {
+    max-height: 220px;
+    border-radius: 6px;
+  }
+
+  .project-content {
+    padding: 18px 16px;
+  }
+
+  .project-content h3 {
+    font-size: 19px;
+    margin: 8px 0 10px;
+  }
+
+  .project-content p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .p-tech {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .p-tech span {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+
+  .p-links {
+    flex-direction: column; /* Stacks buttons cleanly on narrow screens */
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .p-link {
+    justify-content: center;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 13px;
   }
 }
 
